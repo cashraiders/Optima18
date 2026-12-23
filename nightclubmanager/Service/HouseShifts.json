@@ -1,0 +1,139 @@
+[
+  {
+    "id": "listening",
+    "title": "Low Light Listening",
+    "theme": "listening",
+    "floor": "islands",
+    "zones": [
+      "lounge"
+    ],
+    "arrival": "rolling",
+    "bar": "fullMenu",
+    "dj": "moss",
+    "artist": "echo",
+    "lighting": "wash",
+    "music": "ambient",
+    "expectedGuests": 115,
+    "openingHour": 19,
+    "durationHours": 4,
+    "doorCrew": 2,
+    "floorCrew": 2,
+    "barCrew": 2,
+    "stock": 120
+  },
+  {
+    "id": "disco",
+    "title": "Mirrorball Social",
+    "theme": "disco",
+    "floor": "rings",
+    "zones": [
+      "terrace",
+      "sideBar"
+    ],
+    "arrival": "earlyRush",
+    "bar": "highballs",
+    "dj": "tess",
+    "artist": "juno",
+    "lighting": "prism",
+    "music": "disco",
+    "expectedGuests": 245,
+    "openingHour": 21,
+    "durationHours": 5,
+    "doorCrew": 6,
+    "floorCrew": 3,
+    "barCrew": 3,
+    "stock": 390
+  },
+  {
+    "id": "warehouse",
+    "title": "North Hall Pressure",
+    "theme": "warehouse",
+    "floor": "open",
+    "zones": [
+      "lounge",
+      "secondRoom",
+      "sideBar"
+    ],
+    "arrival": "headliner",
+    "bar": "shortList",
+    "dj": "vela",
+    "artist": "sable",
+    "lighting": "stripes",
+    "music": "techno",
+    "expectedGuests": 425,
+    "openingHour": 22,
+    "durationHours": 7,
+    "doorCrew": 7,
+    "floorCrew": 5,
+    "barCrew": 4,
+    "stock": 600
+  },
+  {
+    "id": "sunrise",
+    "title": "East Terrace Dawn",
+    "theme": "sunrise",
+    "floor": "runway",
+    "zones": [
+      "terrace",
+      "lounge"
+    ],
+    "arrival": "lateWave",
+    "bar": "zeroProof",
+    "dj": "orbit",
+    "artist": "mira",
+    "lighting": "dusk",
+    "music": "house",
+    "expectedGuests": 225,
+    "openingHour": 3,
+    "durationHours": 5,
+    "doorCrew": 5,
+    "floorCrew": 3,
+    "barCrew": 3,
+    "stock": 210
+  },
+  {
+    "id": "showcase",
+    "title": "Relay Unit Live",
+    "theme": "showcase",
+    "floor": "runway",
+    "zones": [
+      "secondRoom",
+      "sideBar"
+    ],
+    "arrival": "headliner",
+    "bar": "shortList",
+    "dj": "transit",
+    "artist": "relay",
+    "lighting": "prism",
+    "music": "ukGarage",
+    "expectedGuests": 315,
+    "openingHour": 20,
+    "durationHours": 5,
+    "doorCrew": 7,
+    "floorCrew": 4,
+    "barCrew": 3,
+    "stock": 380
+  },
+  {
+    "id": "afterhours",
+    "title": "After the Last Train",
+    "theme": "afterhours",
+    "floor": "rings",
+    "zones": [
+      "lounge"
+    ],
+    "arrival": "rolling",
+    "bar": "zeroProof",
+    "dj": "orbit",
+    "artist": "resident",
+    "lighting": "amber",
+    "music": "house",
+    "expectedGuests": 350,
+    "openingHour": 23,
+    "durationHours": 8,
+    "doorCrew": 3,
+    "floorCrew": 3,
+    "barCrew": 3,
+    "stock": 540
+  }
+]

@@ -1,0 +1,26 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="dark">
+  <title>Roomtone · Cue catalog</title>
+  <link rel="stylesheet" href="/roomtone.css">
+</head>
+<body>
+  <main>
+    <div class="rule"></div>
+    <p class="label">Roomtone / Catalog service</p>
+    <h1>The house<br>catalog.</h1>
+    <p class="intro">Six shift templates and 24 cue cards for the door, booth, bar and dance floor. Roomtone keeps a copy on your iPhone for offline use.</p>
+    <hr>
+    <h2>Connect a device</h2>
+    <p>In Roomtone, open <strong>Library → Catalog source</strong>. Enter this site's HTTPS address and tap <strong>Load catalog</strong>.</p>
+    <h2>Catalog service</h2>
+    <p>The shift planner distributes expected arrivals across 15-minute intervals. It uses peak demand, available floor space and menu speed to size the team and estimate opening stock.</p>
+    <p><a href="/api/v2/catalog.json">Open the current JSON catalog</a> · <a href="/api/v2/status.json">Service status</a></p>
+    <p class="small">The status field <code>mode</code> reports <code>function</code> for a live planner or <code>snapshot</code> for the prebuilt edition. Both include the same public catalog. Live hosts also accept <code>GET /api/v2/templates/disco?guests=240&amp;hours=5</code> for a custom estimate. Use a template ID from the catalog, 40–1,200 guests and 3–10 hours.</p>
+    <p class="small">In Shift templates, choose Adjust guests and hours to size a roster offline. Check with host compares this estimate with the live planner using <code>POST /api/v2/roster-check</code>. Event dates, notes and checklist progress stay on the device. <a href="/privacy.html">Privacy policy</a> · <a href="/support.html">Desk help</a></p>
+  </main>
+</body>
+</html>

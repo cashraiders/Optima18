@@ -1,0 +1,22 @@
+:root {
+  --paper: #131a24;
+  --ink: #f5f8fc;
+  --accent: #ff965e;
+  --line: #36475d;
+  --muted: #bac8da;
+  font: 100%/1.55 system-ui, sans-serif;
+  background: var(--paper);
+  color: var(--ink);
+}
+body { margin: 0; }
+main { max-width: 40rem; margin: 0 auto; padding: 8vw max(1.5rem, 3vw); }
+.rule { width: 4.5rem; height: .45rem; background: var(--accent); }
+.label, .small { color: var(--muted); font-size: .9rem; }
+.label { text-transform: uppercase; letter-spacing: .12em; font-weight: 650; }
+h1 { font-size: clamp(3.2rem, 10vw, 6.3rem); line-height: .93; letter-spacing: -.065em; margin: 2rem 0; }
+h2 { font-size: 1.15rem; margin-top: 2rem; }
+.intro { font-size: 1.25rem; }
+hr { border: 0; border-top: 1px solid var(--line); margin: 2rem 0; }
+a { color: var(--accent); text-underline-offset: .2em; }
+
+code { overflow-wrap: anywhere; }
