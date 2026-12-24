@@ -4,7 +4,7 @@ workflows:
     max_build_duration: 120
     instance_type: mac_mini_m2
     integrations:
-      app_store_connect: Optima18 # <-- APIKEY NAME FROM CODEMAGIC
+      app_store_connect: Nightclubman # <-- APIKEY NAME FROM CODEMAGIC
     environment:
       ios_signing:
         distribution_type: app_store
@@ -36,10 +36,4 @@ workflows:
     publishing:
       app_store_connect:
         auth: integration
-        submit_to_app_store: true
-      email:
-        recipients:
-          - natalia@adforcegroup.com # <-- Put the Email for getting info about result of Build
-        notify:
-          success: true
-          failure: true
+        submit_to_app_store: false
