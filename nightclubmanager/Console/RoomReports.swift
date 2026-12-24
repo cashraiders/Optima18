@@ -17,6 +17,7 @@ struct RoomReportShelf: View {
                         .buttonStyle(.bordered).tint(RoomInk.darkOrange)
                         .frame(minHeight: 44).accessibilityIdentifier("reports.decisions")
                 }
+                insights()
                 if studio.runs.isEmpty {
                     VStack(alignment: .leading, spacing: RoomSpace.s16) {
                         Image(systemName: "chart.bar.xaxis").font(.largeTitle).foregroundStyle(RoomInk.orange)
@@ -70,6 +71,18 @@ struct RoomReportShelf: View {
             }.padding(RoomInk.gutter).frame(maxWidth: 660).frame(maxWidth: .infinity)
         }.background(RoomPaper()).toolbar(.hidden, for: .navigationBar)
             .fullScreenCover(isPresented: $showDecisions) { DecisionStudio() }
+    }
+
+    private func insights() -> some View {
+        NavigationLink {
+            TakeInsights()
+        } label: {
+            BenchModuleRow(title: "Rehearsal insights", subtitle: "Hourly patterns, comparisons & CSV", symbol: "chart.xyaxis.line")
+                .padding(.horizontal, RoomSpace.s14)
+                .background(RoomInk.surface, in: RoundedRectangle(cornerRadius: RoomRadius.r13))
+        }
+        .buttonStyle(.plain)
+        .accessibilityIdentifier("reports.insights")
     }
 }
 
@@ -136,6 +149,9 @@ struct RoomRehearsalReadout: View {
                 }
                 RoomLegacyTrace(forecast: run.forecast)
                 facts
+                NavigationLink {
+                    NightOutlook(plan: run.plan, forecast: run.forecast)
+                } label: { Label("Hourly forecast", systemImage: "chart.bar.xaxis") }
                 VStack(alignment: .leading, spacing: RoomSpace.s11) {
                     Text("Shift notes").font(.title3.bold())
                     ForEach(Array(run.forecast.notes.enumerated()), id: \.offset) { index, note in

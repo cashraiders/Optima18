@@ -178,7 +178,7 @@ struct RoomActionLabel: View {
 }
 
 /// Numbers and dates in shared briefs use the same English formats as the editors.
-enum RoomClock {
+nonisolated enum RoomClock {
     static let locale = Locale(identifier: "en_US")
     static let recorded = Date.FormatStyle(date: .abbreviated, time: .shortened, locale: locale)
     static let timeOnly = Date.FormatStyle(date: .omitted, time: .shortened, locale: locale)

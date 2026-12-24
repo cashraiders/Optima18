@@ -39,8 +39,8 @@ public struct VelvetPortalShell<Content: View, Loader: View>: View {
 
     private func velvetHoldLaunchSurface() async {
         async let resolved: Void = routePilot.velvetResolveRemoteFlowSurface()
-        async let held: Void = velvetHoldWarmup()
-        _ = await (resolved, held)
+        await velvetHoldWarmup()
+        await resolved
         warmupElapsed = true
     }
 

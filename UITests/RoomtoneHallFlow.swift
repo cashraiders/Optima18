@@ -2,7 +2,7 @@ import XCTest
 
 @MainActor
 final class RoomtoneHallFlow: XCTestCase {
-    private let app = XCUIApplication(bundleIdentifier: "Valery.nightclubmanager")
+    private let app = XCUIApplication()
 
     private func capture(_ name: String) {
         let shot = XCTAttachment(screenshot: app.screenshot())

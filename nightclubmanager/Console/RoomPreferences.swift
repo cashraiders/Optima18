@@ -50,7 +50,7 @@ struct RoomPreferences: View {
             Button("Reset local data", role: .destructive) { venue.resetVenue() }
             Button("Cancel", role: .cancel) {}
         } message: {
-            Text("This erases operations and all revisions, your decision card, live shifts, the opening fund, playback settings, your plan, rehearsals, undo history, cue marks and downloaded catalog. Roomtone will reopen with the starter plan and guide.")
+            Text("This erases night files, operations and all revisions, your decision card, live shifts, the opening fund, playback settings, your plan, rehearsals, undo history, cue marks and downloaded catalog. Roomtone will reopen with the starter plan and guide.")
         }
     }
 
@@ -96,7 +96,7 @@ private struct RoomPolicyText: View {
             VStack(alignment: .leading, spacing: RoomSpace.s16) {
                 RoomCaption(title: "Privacy summary", color: RoomInk.darkOrange)
                 Text("Your plan stays here.").font(.roomDisplay(36))
-                Text("Plans, operations, rehearsals, library progress and preferences are saved on your device. Use fictional names and anonymous groups. Statistics are computed locally. The planner requires no account.")
+                Text("Plans, night files, operations, rehearsals, library progress and preferences are saved on your device. Use fictional names and anonymous groups. Statistics are computed locally. The planner requires no account.")
                 Text("At launch").font(.headline)
                 Text("Roomtone reads a launch file from Dropbox and checks the destination. If the destination is the privacy page, or the request fails, the planner opens. Otherwise the destination opens inside the app. If you are offline, the planner opens directly.")
                 Text("These sites receive network information such as your IP address and may process visits under their own privacy policies. Roomtone keeps the last site origin on this device. The web session uses temporary storage. No shift data is included in launch requests.")
@@ -106,7 +106,7 @@ private struct RoomPolicyText: View {
                 Text("Sharing and external links").font(.headline)
                 Text("You choose where to save files and share reports. Operations exports include the calendar, crew labels, show program, guest groups and stock records. Review notes and names before sharing. External links open in your browser and follow the destination’s privacy policy.")
                 Text("Removing local data").font(.headline)
-                Text("You can delete individual rehearsals in Reports. In Settings, Reset local data erases the working plan, operations and revisions, decision card, live shift checkpoints, saved reports, catalog connection, bookmarks and checks. Copies saved in Files or sent to others remain where you placed them.")
+                Text("You can delete individual rehearsals in Reports. In Settings, Reset local data erases the working plan, night files, operations and revisions, decision card, live shift checkpoints, saved reports, catalog connection, bookmarks and checks. Copies saved in Files or sent to others remain where you placed them.")
             }.padding(RoomInk.gutter).frame(maxWidth: 640)
         }.foregroundStyle(RoomInk.ink).background(RoomPaper())
             .navigationTitle("Privacy summary").navigationBarTitleDisplayMode(.inline)

@@ -6,7 +6,7 @@ final class RoomtoneFlow: XCTestCase {
 
     override func setUpWithError() throws {
         continueAfterFailure = false
-        app = XCUIApplication(bundleIdentifier: "Valery.nightclubmanager")
+        app = XCUIApplication()
         app.launchEnvironment["ROOMTONE_TEST_SUITE"] = UUID().uuidString
         app.launchArguments = ["-AppleLanguages", "(en)", "-AppleLocale", "en_US"]
         app.launch()

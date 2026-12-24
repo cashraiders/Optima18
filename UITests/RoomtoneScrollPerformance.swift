@@ -3,7 +3,7 @@ import XCTest
 @MainActor
 final class RoomtoneScrollPerformance: XCTestCase {
     func testLibraryScrollOnDevice() {
-        let app = XCUIApplication(bundleIdentifier: "Valery.nightclubmanager")
+        let app = XCUIApplication()
         app.launchEnvironment["ROOMTONE_TEST_SUITE"] = UUID().uuidString
         app.launchArguments = ["-AppleLanguages", "(en)", "-AppleLocale", "en_US"]
         app.launch()

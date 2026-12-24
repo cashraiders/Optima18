@@ -2,7 +2,7 @@ import XCTest
 
 @MainActor
 final class RoomtoneOperationsFlow: XCTestCase {
-    private let app = XCUIApplication(bundleIdentifier: "Valery.nightclubmanager")
+    private let app = XCUIApplication()
 
     private func openBooks(firstLaunch: Bool = true) {
         app.launch()

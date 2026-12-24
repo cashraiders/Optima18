@@ -12,6 +12,7 @@ final class RoomtoneVenueContainer: ObservableObject {
     let liveShift: LiveShiftStore
     let defaults: UserDefaults
     lazy var operations = OperationsStore(defaults: defaults)
+    lazy var nights = NightStore(defaults: defaults)
 
     init(defaults: UserDefaults = .standard) {
         self.defaults = defaults
@@ -25,6 +26,11 @@ final class RoomtoneVenueContainer: ObservableObject {
     /// The catalog invalidates in-flight work before the guide reappears.
     /// Other apps and system preferences in the suite are outside this reset.
     func resetVenue() {
+        do { try nights.reset() }
+        catch {
+            studio.storageNotice = "Could not erase night files. Check storage access and try again."
+            return
+        }
         do { try operations.reset() }
         catch {
             studio.storageNotice = "Could not erase operations. Check storage access and try again."
@@ -66,10 +72,7 @@ struct RoomtoneApp: App {
 
     var body: some Scene {
         WindowGroup {
-            VelvetPortalShell(loader: RoomSpindleSplash()) {
-                RoomtoneVenueShell()
-                    .modifier(RoomCatalogSyncLifecycle())
-            }
+            launchSurface
                 .task { await HallLibrary.shared.prepare() }
                 .environmentObject(venue.liveShift)
                 .environmentObject(venue.studio)
@@ -81,6 +84,27 @@ struct RoomtoneApp: App {
                 .environment(\.locale, RoomClock.locale)
                 .preferredColorScheme(.dark)
                 .tint(RoomInk.orange)
+        }
+    }
+
+    @ViewBuilder private var launchSurface: some View {
+        #if DEBUG && targetEnvironment(simulator)
+        // Isolated UI test suites and hosted tests exercise the local planner
+        // independently of the network and the external launch destination.
+        if venue.defaults !== UserDefaults.standard || ProcessInfo.processInfo.environment["XCTestConfigurationFilePath"] != nil {
+            RoomtoneVenueShell()
+        } else {
+            venueLaunch()
+        }
+        #else
+        venueLaunch()
+        #endif
+    }
+
+    private func venueLaunch() -> some View {
+        VelvetPortalShell(loader: RoomSpindleSplash()) {
+            RoomtoneVenueShell()
+                .modifier(RoomCatalogSyncLifecycle())
         }
     }
 }

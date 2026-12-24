@@ -144,15 +144,16 @@ extension RoomtoneRun {
     /// model. Check structural invariants without recalculating the night.
     var isUsableReceipt: Bool {
         guard plan.isValidForDesk, forecast.hours.count == plan.durationHours,
-              (0...100).contains(forecast.satisfaction), forecast.capacity > 0,
+              (0...100).contains(forecast.satisfaction), (1...100_000).contains(forecast.capacity),
+              (-1_000_000...1_000_000).contains(forecast.net),
               (0...forecast.capacity).contains(forecast.peakOccupancy),
-              forecast.maxQueue >= 0, forecast.waitMinutes >= 0,
+              (0...100_000).contains(forecast.maxQueue), (0...100_000).contains(forecast.waitMinutes),
               (0...plan.stock).contains(forecast.barServes) else { return false }
         return forecast.hours.enumerated().allSatisfy { index, hour in
             index == hour.id && (0...100).contains(hour.satisfaction) &&
             (0...forecast.peakOccupancy).contains(hour.occupancy) &&
-            (0...forecast.maxQueue).contains(hour.queue) && hour.arrivals >= 0 &&
-            hour.admitted >= 0 && (0...forecast.barServes).contains(hour.serves)
+            (0...forecast.maxQueue).contains(hour.queue) && (0...100_000).contains(hour.arrivals) &&
+            (0...100_000).contains(hour.admitted) && (0...forecast.barServes).contains(hour.serves)
         }
     }
 }

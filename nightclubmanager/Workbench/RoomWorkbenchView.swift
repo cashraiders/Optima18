@@ -55,6 +55,7 @@ struct RoomWorkbenchView: View {
     @EnvironmentObject private var router: RoomtoneCoordinator
     @EnvironmentObject private var venue: RoomtoneVenueContainer
     @State private var showOperations = false
+    @State private var showNights = false
 
     var body: some View {
         ScrollView {
@@ -72,6 +73,7 @@ struct RoomWorkbenchView: View {
                         .font(.subheadline)
                         .foregroundStyle(RoomInk.muted)
                 }
+                nightFiles()
                 RoomtoneFloorPlate(floor: studio.plan.floor, lighting: studio.plan.lighting, zones: studio.plan.zones)
                 VStack(alignment: .leading, spacing: RoomSpace.s0) {
                     BenchHeading("Departments")
@@ -87,6 +89,7 @@ struct RoomWorkbenchView: View {
                 }
                 VStack(alignment: .leading, spacing: RoomSpace.s12) {
                     BenchHeading("Rehearsal")
+                    setupSearch()
                     Button {
                         router.showRun(studio.runRehearsal())
                     } label: {
@@ -121,5 +124,28 @@ struct RoomWorkbenchView: View {
         .fullScreenCover(isPresented: $showOperations) {
             OperationsHome(store: venue.operations)
         }
+        .fullScreenCover(isPresented: $showNights, onDismiss: { venue.nights.close() }) {
+            NightFilesHome(store: venue.nights)
+        }
+    }
+
+    private func nightFiles() -> some View {
+        Button { showNights = true } label: {
+            BenchModuleRow(title: "Night files", subtitle: "Tables, finances and shift handover", symbol: "folder")
+                .padding(.horizontal, RoomSpace.s14)
+                .background(RoomInk.surface, in: RoundedRectangle(cornerRadius: RoomRadius.r13))
+        }
+        .buttonStyle(.plain)
+        .accessibilityIdentifier("workbench.nights")
+    }
+
+    private func setupSearch() -> some View {
+        NavigationLink {
+            PlanSearchDesk(request: PlanSearchRequest(source: studio.plan))
+        } label: {
+            BenchModuleRow(title: "Find a setup", subtitle: "Compare crew and service options within budget.", symbol: "scope")
+        }
+        .buttonStyle(.plain)
+        .accessibilityIdentifier("workbench.search")
     }
 }

@@ -9,7 +9,7 @@ final class RoomtoneShiftFlow: XCTestCase {
         throw XCTSkip("Live shift tests require an isolated debug simulator suite.")
         #else
         continueAfterFailure = false
-        app = XCUIApplication(bundleIdentifier: "Valery.nightclubmanager")
+        app = XCUIApplication()
         app.launchEnvironment["ROOMTONE_TEST_SUITE"] = UUID().uuidString
         app.launchArguments = ["-AppleLanguages", "(en)", "-AppleLocale", "en_US"]
         app.launch()

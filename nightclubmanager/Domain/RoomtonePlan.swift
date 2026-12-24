@@ -2,7 +2,7 @@ import Foundation
 
 /// Editable inputs for one shift. The same value is used by department drafts,
 /// the working desk, the rehearsal engine and the document bridge.
-nonisolated struct RoomtonePlan: Codable, Equatable, Sendable {
+nonisolated struct RoomtonePlan: Codable, Hashable, Sendable {
     enum CodingKeys: String, CodingKey, CaseIterable {
         case title, eventDate, openingHour, durationHours, expectedGuests
         case theme, floor, lighting, music, dj, artist, zones

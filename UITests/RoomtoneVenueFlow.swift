@@ -5,7 +5,7 @@ import XCTest
 final class RoomtoneVenueFlow: XCTestCase {
     func testReplayAndFilePickers() {
         continueAfterFailure = false
-        let app = XCUIApplication(bundleIdentifier: "Valery.nightclubmanager")
+        let app = XCUIApplication()
         app.launchEnvironment["ROOMTONE_TEST_SUITE"] = UUID().uuidString
         app.launchArguments = ["-AppleLanguages", "(en)", "-AppleLocale", "en_US"]
         app.launch()
@@ -49,7 +49,7 @@ final class RoomtoneVenueFlow: XCTestCase {
         throw XCTSkip("Reset coverage requires an isolated debug simulator suite.")
         #else
         continueAfterFailure = false
-        let app = XCUIApplication(bundleIdentifier: "Valery.nightclubmanager")
+        let app = XCUIApplication()
         app.launchEnvironment["ROOMTONE_TEST_SUITE"] = UUID().uuidString
         app.launchArguments = ["-AppleLanguages", "(en)", "-AppleLocale", "en_US"]
         app.launch()
